@@ -1,0 +1,20 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {"radio": "xiao_radio", "cell": "lipo", "charger": "board", "sensor": "dark", "pack": "blue", "cover": "teal", "tap_*": "orange"},
+ "exploded": {
+  "rows": ["pack", ["charger", "cell"], "cover", "lid", ["sensor", "radio"], "case", ["tap_a", "tap_b"]],
+  "shift": {"tap_a": [55, 20, 0], "tap_b": [105, -20, 0]},
+  "labels": {
+   "pack": ["Battery pack", "printed, with latch"],
+   "charger": ["Charger board", "TP4056, USB-C"],
+   "cell": ["LiPo battery", "103450, 1800 mAh, protected"],
+   "cover": ["Pack cover", "printed"],
+   "lid": ["Lid", "printed, marked + and −"],
+   "sensor": ["Pressure sensor", "Sensirion SDP810-500Pa"],
+   "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz"],
+   "case": ["Case", "printed"],
+   "tap_a": ["Two duct taps", "printed, for the hoses"]
+  }
+ }
+}

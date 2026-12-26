@@ -1,0 +1,33 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  let room = case.room
+  let width = room + 2.6 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-18 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-18 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  let sensor_y = 41.2 mm + room / 2
+  // Tabs that close the slots over the ports, and keep the sensor down
+  sketch tabs_plan on plate.bottom {
+    high = rect(2 mm, case.neck_slot - 0.5 mm, center: [-40.4 mm, case.port_gap / 2 - sensor_y])
+    low = rect(2 mm, case.neck_slot - 0.5 mm, center: [-40.4 mm, 0 mm - case.port_gap / 2 - sensor_y])
+  }
+  tabs = extrude(tabs_plan, 21.6 mm - case.port_z - 2.5 mm)
+  // Marks for the hoses: plus is the side with the higher pressure
+  sketch marks_plan on plate.top {
+    plus_a = rect(6 mm, 1.4 mm, center: [-34.6 mm, sensor_y - case.port_gap / 2])
+    plus_b = rect(1.4 mm, 6 mm, center: [-34.6 mm, sensor_y - case.port_gap / 2])
+    minus = rect(1.4 mm, 6 mm, center: [-34.6 mm, sensor_y + case.port_gap / 2])
+  }
+  marks = cut(marks_plan, depth: 0.6 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 50 mm])
+}

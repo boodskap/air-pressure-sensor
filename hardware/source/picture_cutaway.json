@@ -1,0 +1,23 @@
+{
+ "model": "duct_model.json",
+ "out": "docs/images",
+ "looks": {"radio": "xiao_radio", "cell": "lipo", "charger": "board", "sensor": "dark", "pack": "blue", "cover": "blue", "tap_*": "orange", "hose_high": "#c96a5a", "hose_low": "#6f97b5", "duct_*": "metal", "filter": "cream"},
+ "cutaway": {
+  "hide": ["lid"],
+  "cut": ["pack", "cover"],
+  "plane": {"axis": "z", "at": 21, "remove": "+"},
+  "turn": {"x": 90},
+  "view": [0.12, -1, 0.3],
+  "scene": [{"name": "wall", "box": [310, 270, 5], "at": [-62, -26, -2.6], "look": "#a9bdb8"}],
+  "labels": {
+   "sensor": ["SDP810 sensor", "compares the two sides"],
+   "hose_high": ["Hose to +", "before the filter"],
+   "hose_low": ["Hose to −", "after the filter"],
+   "tap_a": ["Duct tap", "printed, screwed on"],
+   "filter": ["Filter", "clogs with dust"],
+   "radio": ["XIAO + LoRa radio", "sends the readings"],
+   "cell": ["LiPo battery", "in the snap-out pack"],
+   "case": ["Printed case", "shown without its lid"]
+  }
+ }
+}

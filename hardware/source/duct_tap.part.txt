@@ -1,0 +1,22 @@
+partdown 3
+part "Duct tap" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 6, infill: 100, layer: 0.12 mm)
+  or made by print(walls: 6, infill: 100, layer: 0.12 mm), material "ASA"
+  // Sits on the outside of a duct over a 4 mm hole. A thin foam ring seals it, and two screws hold it
+  param flange_d = 32 mm in 28..45 mm "Flange"
+  param barb_d = 5.4 mm in 5..6.2 mm "Barb, for a hose of 4 mm inside"
+  sketch flange_plan on xy { disc = circle(d: flange_d) }
+  flange = extrude(flange_plan, 3 mm)
+  // why: a broad foot, because a hose that is pulled sideways would snap a thin printed pipe at its layers
+  sketch nipple_plan on xz {
+    half = polygon([[0, 2 mm], [7 mm, 2 mm], [7 mm, 3 mm], [3.6 mm, 7 mm], [2.35 mm, 8.6 mm], [2.35 mm, 11.8 mm], [barb_d / 2, 12.2 mm], [barb_d / 2, 12.8 mm], [2 mm, 16 mm], [0, 16 mm]])
+  }
+  nipple = revolve(nipple_plan, axis: y)
+  bore = hole(nipple.top, at: [0, 0], d: 2 mm)
+  screws = hole(flange.top, at: [[-11 mm, 0], [11 mm, 0]], d: 3.4 mm)
+  soft = chamfer(edges(flange.top, flange.sides), 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(flange.bottom, at: [0, 0])
+}
