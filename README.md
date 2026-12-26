@@ -14,8 +14,8 @@ It is 96 × 77 × 24 mm with its hose ports.
 
 **Where it can help:** air handling in offices, hotels, malls and data centres; clean rooms in medicine, electronics and food making; hospitals and laboratories; dust collectors and paint shops, at the clean end of the system.
 
-> [!IMPORTANT]
-> This is a proof of concept that a company can take and make fit for industry. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it. See [To make this a product](#to-make-this-a-product).
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
 > [!CAUTION]
 > **It must not be the alarm that keeps people safe.** Do not use it as the alarm of a fume hood, an isolation room or a gas extraction, and do not let it switch or stop a machine. It reads once a minute, waits some minutes before it warns, and a radio message can get lost. The sensor's maker also says that the part must not be used as a safety or emergency stop device. Keep the certified airflow alarm that such places need, and use this sensor beside it, to see a slow change early.
