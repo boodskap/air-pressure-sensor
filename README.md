@@ -8,6 +8,10 @@ A small battery sensor that you can print and build yourself. It measures the di
 
 It is 96 × 77 × 24 mm with its hose ports.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 **Where it can help:** air handling in offices, hotels, malls and data centres; clean rooms in medicine, electronics and food making; hospitals and laboratories; dust collectors and paint shops, at the clean end of the system.
 
 > [!IMPORTANT]
@@ -117,9 +121,7 @@ The sensor also works with the pin left in, so nothing but this check tells you 
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#air-pressure-difference-sensor).
 
 The board replaces the wiring above, and the D0 pin is not cut for it. The radio boards are the same bought ones, and the program does not change. You can still wire by hand instead: the case takes both.
 
